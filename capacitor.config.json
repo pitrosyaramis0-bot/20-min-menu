@@ -1,0 +1,6 @@
+{
+  "appId": "be.twentiminutenmenu.app",
+  "appName": "20-Minuten Menu",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

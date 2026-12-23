@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f97316">
+<title>20-Minuten Menu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#faf9f6;color:#1f2937;padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.animate-slide-up{animation:slideUp .35s cubic-bezier(.16,1,.3,1) forwards}
+button{touch-action:manipulation}
+</style>
+</head>
+<body class="pb-24">
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-orange-100 px-4 py-3">
+<div class="max-w-2xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white text-lg shadow-sm">🍳</div><div><h1 class="font-extrabold text-lg leading-tight text-gray-900">20-Minuten Menu</h1><p class="text-xs text-gray-500 font-medium">Elke dag snel & lekker</p></div></div>
+<button id="headerProBtn" onclick="openPaywall()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-sm flex items-center gap-1.5"><span>✨</span><span id="headerProText">Word Pro</span></button>
+</div></header>
+<main class="max-w-2xl mx-auto px-4 pt-4 space-y-5"><section class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="daySelector"></section><section id="recipeCard" class="bg-white rounded-3xl shadow-sm border border-orange-100/80 overflow-hidden"></section></main>
+<nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-gray-100 px-6 py-3 z-30" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom))"><div class="max-w-2xl mx-auto flex justify-around items-center">
+<button onclick="switchView('today')" id="navToday" class="flex flex-col items-center gap-1 text-orange-600 font-semibold text-xs"><span class="text-xl">🍽️</span><span>Vandaag</span></button>
+<button onclick="switchView('list')" id="navList" class="flex flex-col items-center gap-1 text-gray-400 font-medium text-xs relative"><span class="text-xl">🛒</span><span>Lijstje</span><span id="cartBadge" class="hidden absolute -top-1 -right-2 bg-orange-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span></button>
+<button onclick="openPaywall()" class="flex flex-col items-center gap-1 text-gray-400 font-medium text-xs"><span class="text-xl">👑</span><span>Pro</span></button>
+</div></nav>
+<div id="listView" class="hidden fixed inset-0 z-40 bg-[#faf9f6] flex flex-col"><header class="bg-white border-b border-orange-100 px-4 py-3 flex items-center justify-between"><h2 class="font-extrabold text-lg text-gray-900">🛒 Boodschappenlijst</h2><button onclick="switchView('today')" class="text-sm font-semibold text-orange-600 px-3 py-1 bg-orange-50 rounded-full">Sluiten</button></header><div class="flex-1 overflow-y-auto p-4 max-w-2xl mx-auto w-full space-y-3" id="shoppingListContent"></div></div>
+<div id="paywallModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4"><div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
+<div class="relative bg-gradient-to-br from-orange-500 via-orange-600 to-amber-500 text-white p-6 pb-8 text-center"><button onclick="closePaywall()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 text-white font-bold">✕</button><div class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-bold mb-3">👑 20-MINUTEN MENU PRO</div><h2 class="text-2xl font-extrabold leading-tight">Kook elke dag stressvrij in 20 minuten</h2><p class="text-orange-100 text-sm mt-2">Ontgrendel het volledige weekmenu, kookvideo's en slimme boodschappenlijsten.</p></div>
+<div class="p-6 -mt-4 bg-white rounded-t-3xl space-y-5"><ul class="space-y-3">
+<li class="flex gap-3"><span class="text-green-600">✓</span><div><p class="font-bold text-sm">Elke week 7 nieuwe gerechten</p><p class="text-xs text-gray-500">Geen keuzestress meer om 17:00 uur</p></div></li>
+<li class="flex gap-3"><span class="text-green-600">✓</span><div><p class="font-bold text-sm">Korte HD-kookclipjes per stap</p><p class="text-xs text-gray-500">Zie precies hoe je snijdt en bakt</p></div></li>
+<li class="flex gap-3"><span class="text-green-600">✓</span><div><p class="font-bold text-sm">Automatische portie- & boodschappenlijst</p><p class="text-xs text-gray-500">Van 1 tot 6 personen met 1 klik</p></div></li></ul>
+<div class="border-2 border-orange-500 bg-orange-50/50 rounded-2xl p-4 flex items-center justify-between"><div><span class="inline-block bg-orange-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-1">3 dagen gratis proberen*</span><p class="font-extrabold text-base">Maandelijks abonnement</p><p class="text-xs text-gray-500">Opzegbaar via Google Play</p></div><div class="text-right"><p class="text-2xl font-extrabold">€5,00</p><p class="text-xs text-gray-500">/ maand</p></div></div>
+<button onclick="startSubscription()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold text-base shadow-lg">Start 3 dagen gratis proberen</button>
+<p class="text-[11px] text-gray-400 text-center">*De proefperiode en prijs moeten vóór publicatie correct worden ingesteld in Google Play Console. Er wordt in deze testversie nog geen betaling uitgevoerd.</p>
+<div class="text-center text-[11px] font-semibold text-gray-500"><button onclick="restorePurchase()" class="underline">Herstel aankoop</button> · <button onclick="showToast('Gebruiksvoorwaardenlink moet nog worden ingesteld.')" class="underline">Voorwaarden</button> · <button onclick="showToast('Privacybeleidlink moet nog worden ingesteld.')" class="underline">Privacy</button></div>
+</div></div></div>
+<div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-gray-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
+<script>
+const recipes=[
+{day:'Maandag',title:'Romige Citroen-Kip Pasta',time:'20 min',emoji:'🍋',free:true,ingredients:['250g tagliatelle','300g kipfilet in blokjes','1 citroen (rasp + sap)','200ml kookroom','50g Parmezaanse kaas'],steps:['Kook de tagliatelle beetgaar in gezouten water.','Bak de kipfilet goudbruin met peper en zout.','Voeg kookroom, citroenrasp en -sap toe en laat 3 min indikken.','Meng de pasta en Parmezaanse kaas erdoorheen.']},
+{day:'Dinsdag',title:'Snelle Teriyaki Zalm Bowl',time:'18 min',emoji:'🍣',free:false,ingredients:['2 zalmmoten','150g sushirijst (snelkook)','3 el teriyakisaus','1 avocado in plakjes','1/2 komkommer in linten'],steps:['Kook de rijst volgens de verpakking.','Bak de zalm 3 min per kant en blus af met teriyakisaus.','Verdeel rijst, avocado, komkommer en zalm over 2 kommen.']},
+{day:'Woensdag',title:'Krokante Halloumi Wraps',time:'15 min',emoji:'🌯',free:false,ingredients:['4 grote wraps','225g halloumi in plakken','100g hummus','1 bakje kerstomaatjes','Handje rucola'],steps:['Bak de plakken halloumi in 4 min goudbruin in een droge koekenpan.','Besmeer de wraps met hummus en beleg met rucola en tomaat.','Leg de warme halloumi erop en rol strak op.']},
+{day:'Donderdag',title:'Thaise Groene Curry',time:'20 min',emoji:'🍛',free:false,ingredients:['2 el groene currypasta','400ml kokosmelk','400g wokgroenten','200g tofu of kip','1 limoen'],steps:['Fruit de currypasta 1 min in een beetje olie.','Voeg de tofu/kip en wokgroenten toe en bak 4 min mee.','Schenk de kokosmelk erbij en laat 8 min zachtjes pruttelen.']}
+];
+let currentDayIndex=0;
+let shoppingList=JSON.parse(localStorage.getItem('menu20_cart')||'[]');
+// Geen lokale Pro-vlag: toegang wordt pas actief na bevestiging door Google Play Billing.
+let isPro=false;
+function init(){updateProBadge();renderDays();renderRecipe();updateCartBadge();}
+function updateProBadge(){document.getElementById('headerProText').textContent=isPro?'Pro Actief':'Word Pro (€5)';}
+function renderDays(){document.getElementById('daySelector').innerHTML=recipes.map((r,i)=>{let locked=!r.free&&!isPro;return `<button onclick="selectDay(${i})" class="shrink-0 px-4 py-2 rounded-2xl text-sm font-bold flex items-center gap-1.5 ${i===currentDayIndex?'bg-gray-900 text-white':'bg-white text-gray-600 border border-gray-200'}"><span>${r.day}</span>${locked?'<span>🔒</span>':''}</button>`}).join('');}
+function selectDay(i){if(!recipes[i].free&&!isPro){openPaywall();return;}currentDayIndex=i;renderDays();renderRecipe();}
+function renderRecipe(){let r=recipes[currentDayIndex];document.getElementById('recipeCard').innerHTML=`<div class="bg-gradient-to-br from-orange-100 to-amber-50 p-8 text-center"><span class="text-7xl block mb-2">${r.emoji}</span><span class="inline-block bg-white/90 text-orange-700 text-xs font-extrabold px-3 py-1 rounded-full">⏱️ Klaar in ${r.time}</span></div><div class="p-5 space-y-5"><div><p class="text-xs font-bold text-orange-600 uppercase">${r.day}</p><h2 class="text-2xl font-extrabold text-gray-900">${r.title}</h2></div><button onclick="${isPro?"showToast('Kookclip wordt afgespeeld zodra de video is toegevoegd. 🎬')":"openPaywall()"}" class="w-full py-3 rounded-2xl border-2 border-dashed ${isPro?'border-orange-300 bg-orange-50 text-orange-700':'border-gray-200 bg-gray-50 text-gray-600'} font-bold text-sm">${isPro?'▶️ Bekijk kookclip':'🔒 Ontgrendel HD-kookclip (Pro)'}</button><div><div class="flex justify-between items-center mb-3"><h3 class="font-extrabold">Ingrediënten (2 pers.)</h3><button onclick="addAllToCart()" class="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1.5 rounded-full">+ Alles op lijst</button></div><ul class="space-y-2">${r.ingredients.map(x=>`<li class="p-2.5 rounded-xl bg-gray-50 text-sm">🟠 ${x}</li>`).join('')}</ul></div><div><h3 class="font-extrabold mb-3">Bereiding</h3><ol class="space-y-3">${r.steps.map((x,i)=>`<li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-orange-500 text-white font-bold text-xs flex items-center justify-center shrink-0">${i+1}</span><p class="text-sm text-gray-700">${x}</p></li>`).join('')}</ol></div></div>`;}
+function addAllToCart(){recipes[currentDayIndex].ingredients.forEach(x=>{if(!shoppingList.includes(x))shoppingList.push(x)});saveCart();showToast('Ingrediënten toegevoegd aan lijstje! 🛒');}
+function saveCart(){localStorage.setItem('menu20_cart',JSON.stringify(shoppingList));updateCartBadge();}
+function updateCartBadge(){let b=document.getElementById('cartBadge');b.textContent=shoppingList.length;b.classList.toggle('hidden',shoppingList.length===0);}
+function switchView(v){document.getElementById('listView').classList.toggle('hidden',v!=='list');if(v==='list')renderShoppingList();}
+function renderShoppingList(){let c=document.getElementById('shoppingListContent');if(!shoppingList.length){c.innerHTML='<div class="text-center py-12 text-gray-400">Je boodschappenlijst is nog leeg.</div>';return;}c.innerHTML=shoppingList.map((x,i)=>`<div class="bg-white p-3.5 rounded-2xl border flex items-center justify-between"><span class="text-sm">${x}</span><button onclick="removeCartItem(${i})" class="text-xs font-bold text-red-500">Verwijder</button></div>`).join('')+'<button onclick="clearCart()" class="w-full py-3 mt-4 rounded-xl bg-gray-100 text-gray-600 text-xs font-bold">Lijst leegmaken</button>';}
+function removeCartItem(i){shoppingList.splice(i,1);saveCart();renderShoppingList();}
+function clearCart(){shoppingList=[];saveCart();renderShoppingList();}
+function openPaywall(){document.getElementById('paywallModal').classList.remove('hidden');}
+function closePaywall(){document.getElementById('paywallModal').classList.add('hidden');}
+function startSubscription(){showToast('Google Play-abonnement wordt in de volgende bouwfase gekoppeld. Er wordt nu niets aangerekend.');}
+function restorePurchase(){showToast('Aankoopherstel werkt zodra Google Play Billing gekoppeld is.');}
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.add('hidden'),3000);}
+init();
+</script>
+</body></html>
